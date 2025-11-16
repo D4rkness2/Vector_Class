@@ -1,4 +1,6 @@
 ﻿#include <iostream>
+#include <cmath>
+#include <ctime>
 
 
 class Vector
@@ -22,17 +24,39 @@ public:
 	{
 		return std::sqrt(x * x + y * y + z * z);
 	}
+
+	double sum()
+	{
+		return x + y + z;
+	}
 };
 
 int main() 
 {
-	Vector v(3, 4, 12);
+	Vector arr[5] = 
+	{
+	Vector (1, 2, 3),
+	Vector (4, 5, 6),
+	Vector (7, 8, 9),
+	Vector (1, 1, 1),
+	Vector (2, 2, 2),
+	};
 
-	std::cout << "Add Vector";
-	v.print();
-	std::cout << std::endl;
+	time_t now = time(nullptr);
+	tm ltm;
+	localtime_s(&ltm, &now);
 
-	std::cout << "Vector Length= " << v.lenght() << std::endl;
-	
+	int day = ltm.tm_mday;
+	int index = day % 5;
+
+	std::cout << "Vector of the day: " << day << std::endl;
+	std::cout << "Remainder from division " << day << " % 5 = " << index << std::endl;
+
+	std::cout << "Vector:";
+	arr[index].print();
+
+	double s = arr[index].sum();
+	std::cout << "Sum of elements: " << s << std::endl;
+
 	return 0;
 }
