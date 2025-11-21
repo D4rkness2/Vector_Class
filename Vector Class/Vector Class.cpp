@@ -1,62 +1,45 @@
 ﻿#include <iostream>
-#include <cmath>
 #include <ctime>
 
-
-class Vector
+int main()
 {
-private:
-    double x;
-	double y;
-	double z;
+    const int N = 5;  
+    int arr[N][N];
 
-public:
-	Vector(double x_, double y_, double z_) {
-		x = x_;
-		y = y_;
-		z = z_;
-	}
-	void print() {
-		std::cout << "(" << x << ", " << y << ", " << z << ")" << std::endl;
-	}
+    for (int i = 0; i < N; i++)
+    {
+        for (int j = 0; j < N; j++)
+        {
+            arr[i][j] = i + j;
+        }
+    }
 
-	double lenght() 
-	{
-		return std::sqrt(x * x + y * y + z * z);
-	}
+    for (int i = 0; i < N; i++) 
+    {
+        for (int j = 0; j < N; j++)
+        {
+            std::cout << arr[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
 
-	double sum()
-	{
-		return x + y + z;
-	}
-};
+    time_t Now = time(nullptr);
+    tm ltm;
+    localtime_s(&ltm, &Now);
 
-int main() 
-{
-	Vector arr[5] = 
-	{
-	Vector (1, 2, 3),
-	Vector (4, 5, 6),
-	Vector (7, 8, 9),
-	Vector (1, 1, 1),
-	Vector (2, 2, 2),
-	};
+    int day = ltm.tm_mday;
+    int index = day % N;
 
-	time_t now = time(nullptr);
-	tm ltm;
-	localtime_s(&ltm, &now);
+    std::cout << "\nToday day: " << day << std::endl;
+    std::cout << "Row index = day % N = " << day << " % " << N << " = " << index << std::endl;
 
-	int day = ltm.tm_mday;
-	int index = day % 5;
+    int sum = 0;
+    for (int j = 0; j < N; j++) 
+    {
+        sum += arr[index][j];
+    }
 
-	std::cout << "Vector of the day: " << day << std::endl;
-	std::cout << "Remainder from division " << day << " % 5 = " << index << std::endl;
+    std::cout << "Sum of row " << index << " = " << sum << std::endl;
 
-	std::cout << "Vector:";
-	arr[index].print();
-
-	double s = arr[index].sum();
-	std::cout << "Sum of elements: " << s << std::endl;
-
-	return 0;
+    return 0;
 }
